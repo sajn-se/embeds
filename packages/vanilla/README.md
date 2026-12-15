@@ -63,6 +63,25 @@ Callbacks: `onReady`, `onSigned`, `onRejected`, `onFieldsSubmitted`, `onFieldsPr
 - `requestState()`: asks the frame for a new state, which arrives in `onStateChange`.
 - `destroy()`: removes the frame.
 
+## Edit a draft
+
+`createEditorEmbed` shows the sajn document editor for a draft. Your server calls `POST /api/v1/documents/{documentId}/editor-sessions` and returns the `clientSecret`:
+
+```javascript
+import { createEditorEmbed } from "@sajn/embed-js";
+
+const editor = createEditorEmbed({
+  container: document.getElementById("editor"),
+  fetchClientSecret,
+  onSaved: ({ documentId }) => console.log("Saved", documentId),
+  onClosed: () => editor.destroy(),
+});
+```
+
+Options: `container`, `fetchClientSecret`, `host`, `title` (default `Redigera dokument`), and `bootstrapTimeoutMs`. Callbacks: `onReady`, `onSaved`, `onSent`, `onClosed`, `onSessionExpired`, and `onError`. It returns `destroy()`. `onSent` fires only when the document was sent. When the user schedules the send, `onSaved` fires instead and carries `scheduledAt`, a UTC ISO 8601 timestamp.
+
+The editor fills its container and never grows to fit its content, so give the container a height. The session sets the appearance, the language, the permissions, the first panel, and `externalUserId`. See [Edit a draft in your page](../../README.md#edit-a-draft-in-your-page) for the options.
+
 ## Documentation
 
 [Embed signing with JavaScript](https://docs.sajn.se/guides/embedding-v2/vanilla-js) has the server step, the events, the appearance options, the error codes, and troubleshooting.
