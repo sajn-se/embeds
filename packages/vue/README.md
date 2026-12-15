@@ -2,12 +2,12 @@
 
 Show the sajn signing page in a Vue app. Your server creates an embed session through the sajn API, and `<SigningEmbed>` shows the signing page in an iframe. Works with Vue 3.3 and later.
 
-> **Beta.** 1.0 is in beta and published under the `beta` tag on npm. It can change in ways that break your integration before the first stable release, estimated for November 2026. Pin the exact version. For production, 0.x (embedding v1) is stable.
+> **Beta.** 1.0 is in beta and published under the `beta` tag on npm. It can change in ways that break your integration before the first stable release. Pin the exact version. For production, 0.x (embedding v1) is stable.
 
 ## Install
 
 ```bash
-npm install @sajn/embed-vue@1.0.0-beta.2
+npm install @sajn/embed-vue@1.0.0-beta.3
 ```
 
 ## Use

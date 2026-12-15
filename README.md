@@ -2,7 +2,7 @@
 
 Show the sajn signing page inside your own web application. Your server creates an embed session through the sajn API, and the SDK shows the signing page in an iframe on your page.
 
-> **Beta.** 1.0 is in beta and published under the `beta` tag on npm. It can change in ways that break your integration before the first stable release, estimated for November 2026. Pin the exact version. For production, 0.x (embedding v1) is stable.
+> **Beta.** 1.0 is in beta and published under the `beta` tag on npm. It can change in ways that break your integration before the first stable release. Pin the exact version. For production, 0.x (embedding v1) is stable.
 
 Full guide: [Embedded signing](https://docs.sajn.se/guides/embedding-v2/overview).
 
@@ -10,10 +10,10 @@ Full guide: [Embedded signing](https://docs.sajn.se/guides/embedding-v2/overview
 
 | Package | Version | For |
 |---------|---------|-----|
-| [`@sajn/embed-js`](packages/vanilla) | 1.0.0-beta.2 | Any web page. Exports `createSigningEmbed` and `createEditorEmbed`. |
-| [`@sajn/embed-react`](packages/react) | 1.0.0-beta.2 | React 18 and 19. Exports `<SigningEmbed>` and `<EditorEmbed>`. |
-| [`@sajn/embed-vue`](packages/vue) | 1.0.0-beta.2 | Vue 3.3 and later. Exports `<SigningEmbed>` and `<EditorEmbed>`. |
-| [`@sajn/embed-react-native`](packages/react-native) | 1.0.0-beta.2 | React Native apps on iOS and Android. Exports `<SigningEmbed>`. |
+| [`@sajn/embed-js`](packages/vanilla) | 1.0.0-beta.3 | Any web page. Exports `createSigningEmbed` and `createEditorEmbed`. |
+| [`@sajn/embed-react`](packages/react) | 1.0.0-beta.3 | React 18 and 19. Exports `<SigningEmbed>` and `<EditorEmbed>`. |
+| [`@sajn/embed-vue`](packages/vue) | 1.0.0-beta.3 | Vue 3.3 and later. Exports `<SigningEmbed>` and `<EditorEmbed>`. |
+| [`@sajn/embed-react-native`](packages/react-native) | 1.0.0-beta.3 | React Native apps on iOS and Android. Exports `<SigningEmbed>`. |
 
 The React and Vue packages wrap `@sajn/embed-js`.
 
@@ -113,7 +113,7 @@ import { SigningEmbed } from "@sajn/embed-vue";
 Always pin the version:
 
 ```html
-<script src="https://unpkg.com/@sajn/embed-js@1.0.0-beta.2/dist/index.umd.js"></script>
+<script src="https://unpkg.com/@sajn/embed-js@1.0.0-beta.3/dist/index.umd.js"></script>
 <script>
   sajn.createSigningEmbed({ container: document.getElementById("signing"), fetchClientSecret });
 </script>

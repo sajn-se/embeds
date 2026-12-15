@@ -2,18 +2,18 @@
 
 Show the sajn signing page in any web page. Your server creates an embed session through the sajn API, and `createSigningEmbed` shows the signing page in an iframe.
 
-> **Beta.** 1.0 is in beta and published under the `beta` tag on npm. It can change in ways that break your integration before the first stable release, estimated for November 2026. Pin the exact version. For production, 0.x (embedding v1) is stable.
+> **Beta.** 1.0 is in beta and published under the `beta` tag on npm. It can change in ways that break your integration before the first stable release. Pin the exact version. For production, 0.x (embedding v1) is stable.
 
 ## Install
 
 ```bash
-npm install @sajn/embed-js@1.0.0-beta.2
+npm install @sajn/embed-js@1.0.0-beta.3
 ```
 
 Or load the UMD bundle, which exposes the `sajn` global. Always pin the version:
 
 ```html
-<script src="https://unpkg.com/@sajn/embed-js@1.0.0-beta.2/dist/index.umd.js"></script>
+<script src="https://unpkg.com/@sajn/embed-js@1.0.0-beta.3/dist/index.umd.js"></script>
 ```
 
 ## Use
