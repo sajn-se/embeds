@@ -2,12 +2,14 @@
 
 All four packages, `@sajn/embed-js`, `@sajn/embed-react`, `@sajn/embed-vue`, and `@sajn/embed-react-native`, share one version.
 
-## Unreleased
+## 1.0.0-beta.3
+
+The embedded editor is available in JavaScript, React, and Vue. React Native continues to support signing only.
 
 ### Added
 
 - `createEditorEmbed` in `@sajn/embed-js`, and `<EditorEmbed>` in `@sajn/embed-react` and `@sajn/embed-vue`. They show the document editor for a draft at `/embed/v2/editor/{sessionId}`, from a session that `POST /api/v1/documents/{documentId}/editor-sessions` creates. Callbacks: `onReady`, `onSaved`, `onSent`, `onClosed`, `onSessionExpired`, and `onError`.
-- Editor session options, set on your server and not in the SDK: `permissions.fieldsOnly`, `permissions.signatureMethods`, `startPanel`, and `externalUserId`. `permissions.parties` and `permissions.settings` take `true` or an object of individual actions, and an omitted action is denied. The SDK and its frame protocol are unchanged.
+- Editor session options, set on your server and not in the SDK: `permissions.fieldsOnly`, `permissions.signatureMethods`, `startPanel`, and `externalUserId`. `permissions.parties` and `permissions.settings` take `true` or an object of individual actions, and an omitted action is denied. These options use the existing frame protocol.
 - Editor sessions need draft editing enabled by sajn. Enabling embedded signing alone does not allow them.
 - `EditorIds`, `EditorReady`, and `EditorSaved` types. `EditorSaved.scheduledAt` is the UTC time of a scheduled send. A scheduled send calls `onSaved`, and `onSent` means the document was sent.
 

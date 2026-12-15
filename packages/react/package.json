@@ -1,6 +1,6 @@
 {
     "name": "@sajn/embed-react",
-    "version": "1.0.0-beta.2",
+    "version": "1.0.0-beta.3",
     "description": "React component for embedded sajn e-signing",
     "homepage": "https://github.com/sajn-se/embeds#readme",
     "bugs": {
