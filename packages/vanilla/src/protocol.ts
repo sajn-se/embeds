@@ -76,6 +76,23 @@ export type EmbedEvent =
     | { type: 'document.party.signed'; data: EmbedIds }
     | { type: 'document.party.rejected'; data: EmbedIds & { reasonGiven: boolean } };
 
+export type EditorIds = { documentId: string };
+
+/** `loadMs`: from the frame's navigation to the editor's first paint. */
+export type EditorClosed = EditorIds & { saved?: false };
+export type EditorReady = EditorIds & { loadMs: number };
+/** `scheduledAt`: the UTC ISO 8601 time a scheduled send goes out. Absent when the draft was only saved. */
+export type EditorSaved = EditorIds & { scheduledAt?: string };
+
+export type EditorEvent =
+    | { type: 'embed.hello'; data: { protocol: string } }
+    | { type: 'embed.ready'; data: EditorReady }
+    | { type: 'editor.saved'; data: EditorSaved }
+    | { type: 'editor.sent'; data: EditorIds }
+    | { type: 'editor.closed'; data: EditorClosed }
+    | { type: 'embed.error'; data: { code: EmbedErrorCode; message: string } }
+    | { type: 'embed.session_expired'; data: Record<string, never> };
+
 export type EmbedEnvelope = EmbedEvent & { source: typeof MESSAGE_SOURCE; v: 2; seq: number; sessionId: string };
 
 export const isEnvelope = (value: unknown): value is EmbedEnvelope => {

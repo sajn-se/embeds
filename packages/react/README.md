@@ -48,6 +48,24 @@ A change to `appearance` or `locale` updates the open frame. A change to `host`,
 
 Pass a `ref` typed `SigningEmbedHandle` to call `requestState()`, which asks the frame for a new state. The state arrives in `onStateChange`.
 
+## Edit a draft
+
+`<EditorEmbed>` shows the sajn document editor for a draft. Your server calls `POST /api/v1/documents/{documentId}/editor-sessions` and returns the `clientSecret`:
+
+```tsx
+import { EditorEmbed } from "@sajn/embed-react";
+
+export const EditPage = () => (
+  <EditorEmbed
+    fetchClientSecret={fetchClientSecret}
+    style={{ height: "80vh" }}
+    onSaved={({ documentId }) => console.log("Saved", documentId)}
+  />
+);
+```
+
+Props: `fetchClientSecret` (required), `host`, `title`, `bootstrapTimeoutMs`, `className`, and `style`, plus the callbacks `onReady`, `onSaved`, `onSent`, `onClosed`, `onSessionExpired`, and `onError`. `onSent` fires only when the document was sent. When the user schedules the send, `onSaved` fires instead and carries `scheduledAt`, a UTC ISO 8601 timestamp. The editor fills the container and never grows to fit its content, so give the container a height. A change to `host`, `title`, or `bootstrapTimeoutMs` mounts a new frame with a new session. The session sets the permissions, the first panel, and `externalUserId`. See [Edit a draft in your page](../../README.md#edit-a-draft-in-your-page) for the options.
+
 ## Documentation
 
 [Embed signing with React](https://docs.sajn.se/guides/embedding-v2/react) has the server step, a Next.js example, the events, the appearance options, the error codes, and troubleshooting.
